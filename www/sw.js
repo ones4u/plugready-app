@@ -1,5 +1,5 @@
 /* PlugReady service worker — offline-first app shell (cache-first, network fallback). */
-const CACHE = "plugready-v1.0.0";
+const CACHE = "plugready-v1.0.1";
 const ASSETS = [
   "./",
   "./index.html",
