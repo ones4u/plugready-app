@@ -1,0 +1,18 @@
+{
+  "name": "PlugReady — Plug Type, Voltage & Travel Safety by Country",
+  "short_name": "PlugReady",
+  "description": "Plug type, voltage, frequency, tap water, emergency numbers and time difference for 198 countries. Works offline; saved countries and checklists stay on your device.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f7f6",
+  "theme_color": "#0f766e",
+  "lang": "en",
+  "categories": ["travel", "utilities", "reference"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
