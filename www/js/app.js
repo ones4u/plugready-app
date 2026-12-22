@@ -93,7 +93,7 @@
       "2 round pins + side earth clip (Danish)": "원형 2핀 + 옆면 접지 클립(덴마크식)", "3 round pins in line (Italian)": "일렬 원형 3핀(이탈리아식)",
       "3 large round pins in a triangle (15 A)": "삼각 배열 큰 원형 3핀(15 A)", "3 round pins in a triangle (IEC 60906-1, Brazilian)": "삼각 배열 원형 3핀(IEC 60906-1 브라질식)",
       "2 round pins + round earth pin (TIS 166-2549)": "원형 2핀 + 원형 접지핀(TIS 166-2549)"
-    }[p.pins] || p.pins) + ")");
+    }[p.pins] || p.pins));
   }
 
   /* ---------------- shell ---------------- */
@@ -152,8 +152,8 @@
     if (f.code === "switch") return { cls: "ok", en: "Adapter only — your 100–240 V switch-mode device works here", ko: "어댑터만 필요 — 100–240 V 스위치모드 기기는 그대로 사용", detailEn: "Check the plug type: " + (adapterBetweenHome(dest).needed ? "you need an adapter for " + dest.name + " (" + dest.plugs.join("/") + ")." : "your plug fits " + dest.name + " sockets."), detailKo: "플러그 확인: " + (adapterBetweenHome(dest).needed ? dest.nameKo + "(" + dest.plugs.join("/") + ")용 어댑터가 필요합니다." : "가지고 있는 플러그가 " + dest.nameKo + " 소켓에 맞습니다.") };
     if (f.code === "match") return { cls: "ok", en: "Adapter only (if the plug differs) — device voltage matches " + dest.name + " (" + dest.voltage.join("/") + " V)", ko: "어댑터만 필요(플러그가 다를 때) — 기기 전압이 " + dest.nameKo + "(" + dest.voltage.join("/") + " V)와 같음", detailEn: "No voltage converter needed.", detailKo: "전압 변환기는 필요 없습니다." };
     if (f.code === "converter") {
-      var dirEn = f.direction === "stepdown" ? "step-down (230→110 V) converter" : "step-up (110→230 V) transformer";
-      var dirKo = f.direction === "stepdown" ? "강압(230→110 V) 변환기" : "승압(110→230 V) 변압기";
+      var dirEn = f.direction === "stepdown" ? "step-down (" + dest.voltage.join("/") + " → " + device.voltage + " V) converter" : "step-up (" + dest.voltage.join("/") + " → " + device.voltage + " V) transformer";
+      var dirKo = f.direction === "stepdown" ? "강압(" + dest.voltage.join("/") + " → " + device.voltage + " V) 변환기" : "승압(" + dest.voltage.join("/") + " → " + device.voltage + " V) 변압기";
       var hiEn = f.highPower ? " High-power device (≥1000 W): converters are bulky, hot and risky for hair dryers/heaters — consider a dual-voltage model or buying locally." : "";
       var hiKo = f.highPower ? " 고전력 기기(≥1000 W): 변환기는 크고 뜨거우며 드라이어·히터에는 위험 — 듀얼 전압 제품이나 현지 구매를 고려하세요." : "";
       return { cls: "bad", en: "Converter needed — " + dirEn, ko: "변환기 필요 — " + dirKo, detailEn: "Device " + esc(device.voltage) + " V ≠ " + dest.name + " " + dest.voltage.join("/") + " V." + hiEn, detailKo: "기기 " + esc(device.voltage) + " V ≠ " + dest.nameKo + " " + dest.voltage.join("/") + " V." + hiKo };
@@ -198,7 +198,7 @@
     h += '<section class="card"><h2>' + L("Voltage & frequency", "전압·주파수") + '</h2><div class="kv-grid">' +
       '<div class="kv"><div class="k">' + L("Voltage", "전압") + '</div><div class="v">' + esc(voltLabel(c)) + "</div></div>" +
       '<div class="kv"><div class="k">' + L("Frequency", "주파수") + '</div><div class="v">' + esc(hzLabel(c)) + "</div></div>" +
-      '<div class="kv"><div class="k">' + L("Home", "내 홈") + " · " + esc(home.name) + '</div><div class="v">' + esc(voltLabel(home)) + " <small>" + esc(hzLabel(home)) + "</small></div></div>" +
+      '<div class="kv"><div class="k">' + L("Home", "내 홈") + " · " + esc(state.lang === "ko" ? home.nameKo : home.name) + '</div><div class="v">' + esc(voltLabel(home)) + " <small>" + esc(hzLabel(home)) + "</small></div></div>" +
       '<div class="kv"><div class="k">' + L("Adapter", "어댑터") + '</div><div class="v" style="font-size:16px">' + (ad.needed ? '<span class="badge warn">' + L("Needed", "필요") + "</span>" : '<span class="badge ok">' + L("Not needed", "불필요") + "</span>") + "</div></div></div>" +
       '<div class="verdict ' + (vSame ? "ok" : "warn") + '">' + (vSame
         ? L("Voltage matches home — 100–240 V chargers need only the adapter (if any)", "전압이 홈과 같음 — 100–240 V 충전기는 어댑터만 있으면 OK")
